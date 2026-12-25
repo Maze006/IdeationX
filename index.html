@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LifeGraph demo</title>
+<meta name="description" content="A map of who depends on one person's income, and what a life event does to it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffc021'/%3E%3Cpath d='M16 17C6 1 0 12 7 17c3 2 6 1 9 0 3 1 6 2 9 0C32 12 26 1 16 17zm0 0c-6 3-8 9-4 10 2 0 3-4 4-10 1 6 2 10 4 10 4-1 2-7-4-10z' fill='%2316130d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app" id="app">
+  <section class="map" aria-labelledby="title">
+    <header>
+      <p class="brand">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 17C6 1 0 12 7 17c3 2 6 1 9 0 3 1 6 2 9 0C32 12 26 1 16 17zm0 0c-6 3-8 9-4 10 2 0 3-4 4-10 1 6 2 10 4 10 4-1 2-7-4-10z"/></svg>
+        LifeGraph
+      </p>
+      <div class="people" id="people" role="group" aria-label="Examples"></div>
+      <button type="button" id="make"></button>
+    </header>
+    <div class="head">
+      <h1 id="title"></h1>
+      <button type="button" id="add">Add to map</button>
+      <p id="line"></p>
+    </div>
+    <div class="stage" id="stage">
+      <svg id="threads" aria-hidden="true"></svg>
+      <div id="nodes"></div>
+      <form class="card" id="card" hidden aria-labelledby="card-title"></form>
+    </div>
+    <div class="what" role="group" aria-labelledby="what-label">
+      <p id="what-label">What if</p>
+      <span id="gap-mini" aria-hidden="true"></span>
+      <div id="events"></div>
+      <button type="button" id="reset">Reset</button>
+    </div>
+  </section>
+
+  <aside class="panel" aria-label="Protection gap">
+    <section class="gap">
+      <h2>Protection gap</h2>
+      <p class="figure" id="gap"></p>
+      <p class="said" id="gap-said"></p>
+      <div class="bar" id="bar" aria-hidden="true"><i id="bar-cover"></i></div>
+      <p class="ends"><span id="end-cover"></span><span id="end-gap"></span></p>
+      <p class="sr" id="live" aria-live="polite"></p>
+    </section>
+
+    <section class="try">
+      <label for="extra">Try more life cover</label>
+      <output id="extra-out" for="extra"></output>
+      <input type="range" id="extra" min="0" max="200" step="5" value="0">
+    </section>
+
+    <section class="changes">
+      <h2 id="changes-title">What changes</h2>
+      <p id="changes-empty">Choose a &ldquo;what if&rdquo; under the map and watch it travel. Life events add up, so try two.</p>
+      <ol id="steps"></ol>
+      <div class="lasts" id="lasts" hidden>
+        <div class="bar"><i id="lasts-bar"></i></div>
+        <p class="ends"><span id="lasts-paid"></span><span id="lasts-needed"></span></p>
+      </div>
+    </section>
+
+    <section class="nexts">
+      <h2>Next steps</h2>
+      <ul id="next"></ul>
+    </section>
+
+    <section class="sum">
+      <h2>How the gap is worked out</h2>
+      <table><tbody id="sum"></tbody></table>
+    </section>
+
+    <p class="note">Example people are fictional. This is a learning estimate, not advice, a quote or an underwriting decision. Inflation, interest on a payout and tax are left out.</p>
+    <button type="button" id="forget" hidden>Delete my answers</button>
+  </aside>
+</main>
+<div id="quiz" role="dialog" aria-modal="true" aria-labelledby="quiz-title" hidden>
+  <div class="quiz-top"><div class="track"><i id="quiz-bar"></i></div><button type="button" id="quiz-close" aria-label="Close questions">&times;</button></div>
+  <form id="quiz-body"></form>
+</div>
+<script src="model.js"></script>
+<script src="questions.js"></script>
+<script src="quiz.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

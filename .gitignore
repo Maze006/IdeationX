@@ -1,0 +1,12 @@
+# planning and working files stay local
+plan.md
+PLAN.md
+*-plan.md
+plans/
+notes/
+TODO.md
+presentation.md
+CLAUDE.md
+.claude/
+.taste-skill/
+node_modules/
