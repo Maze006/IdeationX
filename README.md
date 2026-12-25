@@ -2,6 +2,8 @@
 
 Answer a few multiple-choice questions and get a map of who depends on your income. Or open an example. A clickable map of who depends on one person's income, and a simulator that shows how a life event changes the protection gap.
 
+**Try it: https://maze006.github.io/IdeationX/**
+
 ## Run it
 
 Open `index.html` in a browser. There is nothing to install.
